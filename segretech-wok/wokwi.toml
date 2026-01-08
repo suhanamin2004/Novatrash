@@ -1,0 +1,9 @@
+[wokwi]
+version = 1
+firmware = "sketch.ino"
+
+[libraries]
+ESP32Servo = "*"
+
+[debug]
+gdbServerPort = 3333

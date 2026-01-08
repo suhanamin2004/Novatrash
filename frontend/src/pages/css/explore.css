@@ -1,0 +1,130 @@
+.explore-wrapper {
+  background: linear-gradient(180deg, #0f1f14 0%, #0b2a1f 40%, #09301f 100%);
+  color: #f2fdf4;
+  font-family: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 400px; /* Try 140, adjust if needed */
+}
+
+
+/* HERO */
+.hero-large {
+  height: 100vh;
+  background: 
+    linear-gradient(rgba(42, 42, 42, 0.45), rgba(0,20,0,0.75)),
+    url("https://images.unsplash.com/photo-1570549515718-81f24d789822?auto=format&fit=crop&w=2000&q=80")
+    center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+  animation: fadeIn 4s ease-in-out ;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-large h1 {
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 700;
+  color: #a9ffba;
+}
+
+ .reveal{
+            position: relative;
+            transform: translateY(150px);
+            transition: 2s all ease;
+            opacity: 0;
+        }
+        .reveal.active{
+            transform: translateY(-50px);
+            
+            opacity: 1;
+        }
+
+.hero-sub {
+  font-size: 1.3rem;
+  letter-spacing: 3px;
+  margin-top: 20px;
+  opacity: 0.9;
+}
+
+/* Section Titles */
+.section-heading {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #7aff9e;
+  margin: 120px auto 80px;/* FIXED */
+}
+
+.section-heading::after {
+  content: "";
+  width: 130px;
+  height: 5px;
+  background: #00d26a;
+  display: block;
+  margin: 20px auto;
+  border-radius: 3px;
+}
+
+/* Slides */
+.slide-full {
+  min-height: 100vh;
+  display: flex;
+  gap: 60px;
+  padding: 100px 6%;
+  align-items: center;
+}
+
+.slide-full.even {
+  flex-direction: row-reverse;
+}
+
+.slide-full img {
+  width: 50%;
+  max-width: 550px;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* Glass card */
+.slide-text {
+  flex: 1;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(120, 255, 164, 0.25);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  color: #e8ffef;
+  line-height: 1.75;
+}
+
+.slide-text h3 {
+  font-size: 2.3rem;
+  color: #7aff9e;
+  margin-bottom: 20px;
+}
+
+.slide-text p {
+  font-size: 1.15rem;
+  opacity: 0.9;
+}
+
+@media (max-width: 900px) {
+  .slide-full {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .slide-full img {
+    width: 100%;
+  }
+}
