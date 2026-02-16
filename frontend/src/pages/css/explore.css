@@ -8,6 +8,11 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 400px; /* Try 140, adjust if needed */
 }
+*{
+  margin:0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
 
 /* HERO */
@@ -21,6 +26,7 @@ html {
   flex-direction: column;
   justify-content: center;
   text-align: center;
+  margin-top: -20px;
   padding: 0 20px;
   animation: fadeIn 4s ease-in-out ;
 }
@@ -61,6 +67,9 @@ html {
   font-weight: 700;
   color: #7aff9e;
   margin: 120px auto 80px;/* FIXED */
+}
+a{
+  color:rgb(14, 182, 254);
 }
 
 .section-heading::after {

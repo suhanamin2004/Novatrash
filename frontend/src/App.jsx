@@ -29,7 +29,7 @@ export default function App() {
    <>
      
 
-      <main style={{ paddingTop: 20 }}>
+      <main >
         <Routes>
           {/* Public routes */}
           <Route path="/" element={<Home />} />
@@ -82,13 +82,13 @@ export default function App() {
 
           {/* Biogas */}
           
-          <Route path="/biogas/register" element={<BiogasRegister />} />
-          <Route path="/biogas/login" element={<BiogasLogin />} />
+          <Route path="/recycle/register" element={<BiogasRegister />} />
+          <Route path="/recycle/login" element={<BiogasLogin />} />
 
           
 
           <Route
-            path="/biogas/dashboard"
+            path="/recycle/dashboard"
             element={
              
                 <BiogasDashboard />

@@ -12,5 +12,5 @@ const bioGasSchema = new Schema({
         default:false
     }
 });
-const bioGas = mongoose.model("bioGas", bioGasSchema);
+const bioGas = mongoose.model("recycle", bioGasSchema);
 module.exports = bioGas;

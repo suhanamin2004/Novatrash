@@ -19,7 +19,7 @@ export default function MunicipalLogin() {
     try {
       
       const res = await api.post(
-        "/api/login/biogas",
+        "/api/login/recycle",
         {
           username,
           password,
@@ -29,7 +29,7 @@ export default function MunicipalLogin() {
       alert(res.data.message);
       if(res.status===200){
         
-       navigate("/biogas/dashboard");
+       navigate("/recycle/dashboard");
       }
 
       
@@ -81,7 +81,7 @@ export default function MunicipalLogin() {
         </form>
 
         <div className="footer-link1">
-          <Link to="/biogas/register">Apply For Partnership</Link>
+          <Link to="/recycle/register">Apply For Partnership</Link>
         </div>
       </div>
     </div>

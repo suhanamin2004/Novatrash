@@ -1,109 +1,152 @@
 import { useState } from "react";
-import axios from "axios";
-import "../css/BinInstall.css";
 import api from "../../api/axios";
+import "../css/BinInstall.css";
+import AdminHeader from "./corpHeader";
+import { useNavigate } from "react-router-dom";
 
 export default function BinInstall() {
-  const [binname, setDeviceId] = useState("");
+  // Shared State
   const [area, setArea] = useState("");
   const [city, setCity] = useState("");
   const [pincode, setPincode] = useState("");
-  const [binType, setBinType] = useState("wet");
   const [latitude, setLatitude] = useState("");
   const [longitude, setLongitude] = useState("");
+  const navigate=useNavigate()
+  
+  // Specific Bin Names
+  const [plasticBinName, setPlasticBinName] = useState("");
+  const [otherBinName, setOtherBinName] = useState("");
 
-  // 📌 Auto-get location
+  const [isLocating, setIsLocating] = useState(false);
+
   function fetchLocation() {
-    if (!navigator.geolocation) {
-      alert("Geolocation not supported.");
-      return;
-    }
-
+    if (!navigator.geolocation) return alert("Geolocation not supported.");
+    setIsLocating(true);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         setLatitude(pos.coords.latitude.toFixed(6));
         setLongitude(pos.coords.longitude.toFixed(6));
+        setIsLocating(false);
       },
-      (err) => {
+      () => {
         alert("Location access denied.");
-        console.error(err);
+        setIsLocating(false);
       }
     );
   }
 
   async function submit(e) {
     e.preventDefault();
-   
-     
-    let res = await api.post("/api/addBin", {
-      binname,
-      area,
-      city,
-      pincode,
-      binType,
-      latitude,
-      longitude,
-    });
+    try {
+      // Register both bins with their unique names
+      const binData = [
+        { name: plasticBinName, type: "plastic" },
+        { name: otherBinName, type: "other" }
+      ];
 
-    alert("Bin Registered!");
+      const requests = binData.map(bin => 
+        api.post("/api/addBin", {
+          binname: bin.name,
+          area,
+          city,
+          pincode,
+          binType: bin.type,
+          latitude,
+          longitude,
+        })
+      );
 
-    setDeviceId("");
-    setArea("");
-    setCity("");
-    setPincode("");
-    setLatitude("");
-    setLongitude("");
+      await Promise.all(requests);
+      alert("Both bins registered successfully!");
+      navigate("/corporation/home")
+      
+      // Clear specific names only, keep location for next install if needed
+      setPlasticBinName("");
+      setOtherBinName("");
+    } catch (err) {
+      alert("Error registering bins.");
+    }
   }
 
   return (
-    <div className="bininstall-page">
-      <h1 className="title">🗑 Install New Smart Bin</h1>
-      <p className="subtitle">Register a new IoT-powered waste bin with GPS tracking</p>
+    <>
+    <AdminHeader />
+    
+    <div className="install-viewport">
+      
+      <div className="mesh-bg"></div>
+      
+      <div className="install-container">
+        <div className="glass-form-card">
+          <header className="form-header">
+            <h1>  <span className="gradient-text">Bin Deployment Form</span></h1>
+            
+          </header>
 
-      <form className="bin-card" onSubmit={submit}>
-        <div className="form-group">
-          <label>Bin Name</label>
-          <input value={binname} onChange={(e) => setDeviceId(e.target.value)} required />
+          <form onSubmit={submit}>
+            {/* --- SHARED LOCATION SECTION --- */}
+            <div className="form-section">
+              <h3 className="section-label">📍 Common Location</h3>
+              <div className="form-grid">
+                <div className="input-box full">
+                  <label>Area / Landmark</label>
+                  <input value={area} onChange={(e) => setArea(e.target.value)} required />
+                </div>
+                <div className="input-box">
+                  <label>City</label>
+                  <input value={city} onChange={(e) => setCity(e.target.value)} required />
+                </div>
+                <div className="input-box">
+                  <label>Pincode</label>
+                  <input value={pincode} onChange={(e) => setPincode(e.target.value)} required />
+                </div>
+              </div>
+
+              <div className="location-action-row">
+                <button type="button" className={`loc-sync-btn ${isLocating ? 'active' : ''}`} onClick={fetchLocation}>
+                  {isLocating ? "🛰️ Syncing GPS..." : "🎯 Capture Current GPS"}
+                </button>
+                <div className="coord-pills">
+                  <span>{latitude || "0.0000"}</span>
+                  <span>{longitude || "0.0000"}</span>
+                </div>
+              </div>
+            </div>
+
+            <hr className="divider" />
+
+            {/* --- UNIQUE IDENTIFIER SECTION --- */}
+            <div className="form-section">
+              <h3 className="section-label">🆔 Bin Identifiers (As per Label)</h3>
+              <div className="twin-inputs">
+                <div className="id-card plastic">
+                  <div className="label-tag">PLASTIC</div>
+                  <label>Enter Bin ID</label>
+                  <input 
+                    placeholder="e.g. PL-001" 
+                    value={plasticBinName} 
+                    onChange={(e) => setPlasticBinName(e.target.value)} 
+                    required 
+                  />
+                </div>
+                <div className="id-card other">
+                  <div className="label-tag">OTHER</div>
+                  <label>Enter Bin ID</label>
+                  <input 
+                    placeholder="e.g. GN-001" 
+                    value={otherBinName} 
+                    onChange={(e) => setOtherBinName(e.target.value)} 
+                    required 
+                  />
+                </div>
+              </div>
+            </div>
+
+            <button className="deploy-btn">Confirm Twin Installation</button>
+          </form>
         </div>
-
-        <div className="form-row">
-          <div className="form-group">
-            <label>Area</label>
-            <input value={area} onChange={(e) => setArea(e.target.value)} required />
-          </div>
-
-          <div className="form-group">
-            <label>City</label>
-            <input value={city} onChange={(e) => setCity(e.target.value)} required />
-          </div>
-        </div>
-
-        <div className="form-group">
-          <label>Pincode</label>
-          <input value={pincode} onChange={(e) => setPincode(e.target.value)} required />
-        </div>
-
-        <div className="form-group">
-          <label>Bin Type</label>
-          <select value={binType} onChange={(e) => setBinType(e.target.value)}>
-            <option value="wet">Wet</option>
-            <option value="dry">Dry</option>
-          </select>
-        </div>
-
-        <div className="location-box">
-          <button type="button" className="loc-btn" onClick={fetchLocation}>
-            📍 Get GPS Location
-          </button>
-
-          <div className="coords">
-            <input value={latitude} placeholder="Latitude" readOnly />
-            <input value={longitude} placeholder="Longitude" readOnly />
-          </div>
-        </div>
-
-        <button className="submit-btn">Register Bin</button>
-      </form>
+      </div>
     </div>
+    </>
   );
 }

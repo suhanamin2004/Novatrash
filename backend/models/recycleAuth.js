@@ -6,5 +6,5 @@ const bioAuthSchema = new Schema({
     password: String,
    
 });
-const bioAuth = mongoose.model("bioAuth", bioAuthSchema);
+const bioAuth = mongoose.model("recycleAuth", bioAuthSchema);
 module.exports = bioAuth;

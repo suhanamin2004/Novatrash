@@ -8,22 +8,29 @@ export default function HomeLanding() {
       {/* Navigation Bar */}
       <nav className="nav">
         <div className="nav-container">
-          <Link to="/" className="logo">♻ Eco Management</Link>
+          <div className="nav-left">
+      <img src="NovaTrash1.png" alt="NovaTrash Logo" className="logo-img" />
+    </div>
 
+    {/* Center: Heading */}
+    <div className="nav-center">
+      <Link to="/" className="logo-text">Nova Trash</Link>
+    </div>
           <ul className="nav-menu">
             <li className="nav-item">
               <span className="nav-link">About ▼</span>
               <ul className="dropdown-menu">
-                <li><Link to="/explore#section-4">Municipal Waste Management</Link></li>
-                <li><Link to="/explore#section-7">Biogas Management</Link></li>
+                <li><Link to="/explore#section-1">Municipal Waste Management</Link></li>
+                <li><Link to="/explore#section-4">Dustbin  Management</Link></li>
+                <li><Link to="/explore#section-7">Recycle Management</Link></li>
               </ul>
             </li>
 
             <li className="nav-item">
               <span className="nav-link">Login ▼</span>
               <ul className="dropdown-menu">
-                <li><Link to="/corporation/login">MWMC</Link></li>
-                <li><Link to="/biogas/login">BMC</Link></li>
+                <li><Link to="/corporation/login">Muncipality</Link></li>
+                <li><Link to="/recycle/login">Recycle</Link></li>
               </ul>
             </li>
           </ul>
@@ -33,38 +40,18 @@ export default function HomeLanding() {
       {/* Hero Section */}
       <section className="hero">
         <div className="hero-content">
-          <h1>Welcome to Eco Management</h1>
-          <p>Sustainable Solutions for Waste & Biogas Management</p>
+          <h1>Welcome to Nova Trash</h1>
+          <p>Sustainable Solutions for Waste & Recycle Management</p>
           <Link to="/explore" className="hero-btn">Explore Now</Link>
         </div>
       </section>
 
       {/* Features Section */}
-      <div className="container">
-        <h2 className="section-title" id="features">Our Services</h2>
-
-        <div className="features">
-          <div
-            className="feature-card"
-            onClick={() => (window.location.href = "/explore#section-4")}
-          >
-            <div className="feature-icon">🗑</div>
-            <h3>AI Dustbins</h3>
-          </div>
-
-          <div
-            className="feature-card"
-            onClick={() => (window.location.href = "/explore#section-7")}
-          >
-            <div className="feature-icon">⚡</div>
-            <h3>Biogas Energy</h3>
-          </div>
-        </div>
-      </div>
+      
 
       {/* Footer */}
       <footer>
-        <p>© 2025 Eco Management. All rights reserved.</p>
+        <p>© 2025 Nova Trash. All rights reserved.</p>
         <p>Dedicated to sustainable and clean environment solutions.</p>
       </footer>
     </div>

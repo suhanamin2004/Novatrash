@@ -1,67 +1,71 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
+import AdminHeader from "./corpHeader";
 import "../css/AdminDashboard.css";
-import api from "../../api/axios";
 
-export default function AdminDashboard({ user, post, product, adoption, rescuer }) {
+export default function AdminDashboard({ user = 0, post = 0, product = 0 }) {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const isActive = (path) => location.pathname === path ? "nav-item active" : "nav-item";
 
   return (
-    <div className="admin-body">
+    <>
+    <AdminHeader />
+    
+    <div className="admin-viewport">
+      <div className="mesh-gradient"></div>
 
-      {/* HEADER */}
-      <header className="header">
-        <h1>SEgre TEch</h1>
+      {/* MODERN GLASS HEADER */}
+      
 
-        <div className="logo">
-          <img src="/images/logo1.jpg" alt="Logo" />
-        </div>
-      </header>
+      <main className="dashboard-content">
+       
 
-      {/* TOP TITLE */}
-      <div className="a1">
-        <h2>ADMIN DASHBOARD</h2>
-      </div>
+        {/* STATS SECTION */}
+        <section className="main-panel">
+          <header className="panel-welcome">
+            <h2>Welcome back, <span className="gradient-text">Administrator</span></h2>
+           
+          </header>
+       {/*
+          <div className="stats-grid">
+            <div className="stat-card" onClick={() => navigate("/corporation/dashboard")}>
+              <div className="stat-icon blue"><i className="fa fa-database"></i></div>
+              <div className="stat-info">
+                <h4>{user}</h4>
+                <p>Active Bins</p>
+              </div>
+              <div className="stat-arrow">→</div>
+            </div>
 
-      <div className="a4">
-        
-        {/* LEFT SIDEBAR */}
-        <div className="a2">
-          <button className="btn active" onClick={() => navigate("/corporation/home")}>Dashboard</button>
-          <button className="btn" onClick={() => navigate("/corporation/dashboard")}>Bin Details</button>
-          <button className="btn" onClick={() => navigate("/corporation/verify")}>Client Approval</button>
-          <button className="btn" onClick={() => navigate("/corporation/install")}>Add Bins</button>
-         
-        </div>
+            <div className="stat-card" onClick={() => navigate("/corporation/verify")}>
+              <div className="stat-icon green"><i className="fa fa-users"></i></div>
+              <div className="stat-info">
+                <h4>{post}</h4>
+                <p>Pending Approvals</p>
+              </div>
+              <div className="stat-arrow">→</div>
+            </div>
 
-        {/* MAIN DASHBOARD CARDS */}
-        <div className="a3">
-
-          <div className="b1" onClick={() => navigate("/corporation/dashboard")}>
-            <h5><i className="fa fa-user"></i><br />Bin Details</h5>
-            <h4>{user}</h4>
+            <div className="stat-card" onClick={() => navigate("/corporation/install")}>
+              <div className="stat-icon purple"><i className="fa fa-rocket"></i></div>
+              <div className="stat-info">
+                <h4>{product}</h4>
+                <p>New Deployments</p>
+              </div>
+              <div className="stat-arrow">→</div>
+            </div>
           </div>
-
-          <div className="b1" onClick={() => navigate("/corporation/verify")}>
-            <h5><i className="fa fa-paw"></i><br />Client Approval</h5>
-            <h4>{post}</h4>
+          
+          Quick Action Area */}
+          <div className="quick-footer">
+            <p>System Status: <span>● Online</span></p>
+            <p>Last Sync: Just now</p>
           </div>
-
-          <div className="b1" onClick={() => navigate("/corporation/install")}>
-            <h5><i className="fa fa-rocket"></i><br />Add Bins</h5>
-            <h4>{product}</h4>
-          </div>
-
-        
-
-          <div className="a7">
-            <button onClick={() => navigate("/logout")}>
-              <i className="fa fa-sign-out"></i>&nbsp; Logout
-            </button>
-          </div>
-
-        </div>
-      </div>
+        </section>
+      </main>
     </div>
+    </>
   );
 }

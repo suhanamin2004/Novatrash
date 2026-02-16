@@ -1,84 +1,110 @@
 import { useEffect, useRef, useState } from "react";
 import { io } from "socket.io-client";
-
-const socket = io("http://localhost:4000");
 import * as tf from "@tensorflow/tfjs";
+
+// 🔗 Use your ngrok backend URL here
+//const SERVER_URL = "https://9b1tg2zl-4000.inc1.devtunnels.ms";
+const SERVER_URL = "http://localhost:4000";
+const socket = io(SERVER_URL);
+
 export default function CameraPage() {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
+  const modelRef = useRef(null);
 
-  const [busy, setBusy] = useState(false);
-  const [status, setStatus] = useState("Waiting...");
-  const [preview, setPreview] = useState(null);
-  const [savedUrl, setSavedUrl] = useState(null);
-  const [loading, setLoading] = useState(false);
   const [cameraReady, setCameraReady] = useState(false);
+  const [preview, setPreview] = useState(null);
+  const [status, setStatus] = useState("Waiting...");
+  const [logText, setLogText] = useState("Logs:\n");
 
-  // Start camera
+  // 🧾 Log helper
+  function addLog(msg) {
+    console.log(msg);
+    setLogText(prev => prev + msg + "\n");
+  }
+
+  // 🎥 Start Camera
   useEffect(() => {
-    navigator.mediaDevices.getUserMedia({ video: true })
-      .then(stream => {
+    async function startCamera() {
+      try {
+        if (!navigator.mediaDevices) {
+          addLog("❌ mediaDevices not supported");
+          return;
+        }
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment" }
+        });
+
         const video = videoRef.current;
         video.srcObject = stream;
 
         video.onloadedmetadata = () => {
           video.play();
           setCameraReady(true);
-          console.log("🎥 Camera ready");
+          addLog("🎥 Camera ready");
         };
-      })
-      .catch(err => console.error("Camera error:", err));
-  }, []);
-const modelRef = useRef(null);
 
-useEffect(() => {
-  async function loadModel() {
-    try {
-      console.log("⏳ Loading model...");
-      const loadedModel = await tf.loadLayersModel("/models/model.json");
-      modelRef.current = loadedModel;
-      console.log("✅ Model loaded successfully");
-    } catch (err) {
-      console.error("❌ Model load failed:", err);
+      } catch (err) {
+        addLog("❌ Camera error: " + err.message);
+      }
     }
-  }
-  loadModel();
-}, []);
 
+    startCamera();
+  }, []);
 
-  // Listen for MQTT trigger
+  // 🧠 Load AI Model
+  useEffect(() => {
+    async function loadModel() {
+      try {
+        addLog("⏳ Loading model...");
+        const model = await tf.loadLayersModel("/models/model.json");
+        modelRef.current = model;
+        addLog("✅ Model loaded successfully");
+      } catch (err) {
+        addLog("❌ Model load failed");
+      }
+    }
+
+    loadModel();
+  }, []);
+
+  // 📩 Listen for Trigger
   useEffect(() => {
     socket.on("bin-trigger", () => {
-      console.log("📩 Trigger received");
+      addLog("📩 Trigger received");
 
-      if (busy) return;
+      if (!cameraReady) {
+        addLog("⏳ Camera not ready yet");
+        return;
+      }
 
-      setBusy(true);
-      setStatus("Capturing...");
-
-      setTimeout(() => {
-        captureImage();
-        setBusy(false); // reset for next object
-      }, 800);
+      captureImage();
     });
 
     return () => socket.off("bin-trigger");
-  }, [busy]);
+  }, [cameraReady]);
 
+  // 📸 Capture Image
   function captureImage() {
-    const video = videoRef.current;
-    const canvas = canvasRef.current;
+  addLog("📸 captureImage called");
 
-    console.log("📸 captureImage called");
+  const video = videoRef.current;
+  const canvas = canvasRef.current;
 
-    if (!video || !canvas) return;
+  if (!video || !canvas) {
+    addLog("❌ Video or canvas missing");
+    return;
+  }
 
-    if (video.videoWidth === 0 || video.videoHeight === 0) {
-      console.log("⏳ video not ready, retrying...");
-      setTimeout(captureImage, 300);
-      return;
-    }
+  if (video.videoWidth === 0) {
+    addLog("⏳ Video not ready, retrying...");
+    setTimeout(captureImage, 500);
+    return;
+  }
 
+  // 🔥 Extra delay for mobile frame render
+  setTimeout(() => {
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
 
@@ -86,94 +112,101 @@ useEffect(() => {
     ctx.drawImage(video, 0, 0);
 
     const image = canvas.toDataURL("image/jpeg");
-
-    console.log("✅ IMAGE CAPTURED");
-
     setPreview(image);
-    setStatus("Image captured");
+
+    addLog("✅ IMAGE CAPTURED");
 
     predictImage(canvas);
-  }
-
-  async function send(endpoint) {
-    try {
-      setLoading(true);
-      const res = await fetch(`http://localhost:4000/${endpoint}`);
-      //console.log(endpoint);
-      
-     
-    } catch (err) {
-      console.error(err);
-      setStatus("ERROR communicating with server");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-function predictImage(canvas) {
-  if (!modelRef.current) {
-    console.log("❌ Model not loaded yet");
-    return;
-  }
-
-  tf.tidy(() => {
-    const tensor = tf.browser
-      .fromPixels(canvas)
-      .resizeNearestNeighbor([224, 224])
-      .toFloat()
-      .div(255.0)
-      .expandDims(0);
-
-    const prediction = modelRef.current.predict(tensor);
-const scores = prediction.dataSync();
-prediction.dispose(); // 🔥 IMPORTANT
-
-
-    const wetScore = scores[0];
-    const dryScore = scores[1];
-
-    console.log("🧠 Prediction:", { wet: wetScore, dry: dryScore });
-
-    if (wetScore > dryScore) {
-      console.log("🟢 Wet Bin");
-      send("servo1/OPEN");
-    } else {
-      console.log("🔵 Dry Bin");
-      send("servo2/OPEN");
-    }
-  });
-
-  setTimeout(() => {
-    setBusy(false);
-    setStatus("Waiting for next object...");
-  }, 4000);
+  }, 400);
 }
 
+  // 🧠 Predict Image
+  function predictImage(canvas) {
+    if (!modelRef.current) {
+      addLog("❌ Model not loaded yet");
+      return;
+    }
 
+    tf.tidy(() => {
+      const tensor = tf.browser
+        .fromPixels(canvas)
+        .resizeNearestNeighbor([224, 224])
+        .toFloat()
+        .div(255.0)
+        .expandDims(0);
 
+      const prediction = modelRef.current.predict(tensor);
+      const scores = prediction.dataSync();
+
+      const plastic = scores[0];
+      const other = scores[1];
+      const unknown = scores[2];
+
+      addLog(
+        `🧠 Scores → Plastic:${plastic.toFixed(2)} Other:${other.toFixed(2)} Unknown:${unknown.toFixed(2)}`
+      );
+
+      if (plastic > other && plastic > 0.75) {
+        addLog("🟢 Plastic detected → Servo1");
+        send("servo1/OPEN");
+        setStatus("Plastic detected");
+      } else if (other > plastic && other > 0.75) {
+        addLog("🔵 Other waste → Servo2");
+        send("servo2/OPEN");
+        setStatus("Other waste detected");
+      } else {
+        addLog("⚪ No confident detection");
+        setStatus("Uncertain object");
+      }
+    });
+  }
+
+  // 🔌 Send Servo Command
+  async function send(endpoint) {
+    try {
+      await fetch(`${SERVER_URL}/${endpoint}`);
+      addLog("📡 Servo command sent: " + endpoint);
+    } catch (err) {
+      addLog("❌ Servo API error");
+    }
+  }
+
+  // 🖥️ UI
   return (
     <>
-      <h1>Smart Dustbin Camera</h1>
+      <h2>Smart Dustbin Camera</h2>
       <p>Status: {status}</p>
 
-      <video ref={videoRef} autoPlay playsInline width="400" />
+      <video ref={videoRef} autoPlay playsInline width="300" />
       <canvas ref={canvasRef} hidden />
 
+      {/* Manual test button */}
+      <br />
+      <button onClick={captureImage}>
+        Test Capture
+      </button>
+
+      {/* Preview */}
       {preview && (
         <>
-          <h3>Preview</h3>
-          <img src={preview} width="300" />
+          <h4>Preview</h4>
+          <img src={preview} width="250" />
         </>
       )}
 
-      {savedUrl && (
-        <>
-          <h3>Saved Image</h3>
-          <a href={savedUrl} target="_blank" rel="noreferrer">
-            Open Image
-          </a>
-        </>
-      )}
+      {/* 📱 Mobile Logs Paragraph */}
+      <p
+        style={{
+          background: "black",
+          color: "lime",
+          padding: "10px",
+          whiteSpace: "pre-line",
+          fontSize: "12px",
+          marginTop: "20px"
+        }}
+      >
+        {logText}
+      </p>
     </>
   );
 }

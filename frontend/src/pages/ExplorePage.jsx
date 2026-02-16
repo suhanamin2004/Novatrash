@@ -37,9 +37,9 @@ export default function ExplorePage() {
 
       {/* HERO SECTION */}
       <section className="hero-large" id="section-0">
-        <h1>EcoBin – Smarter Waste. Cleaner Cities.</h1>
+        <h1>NovaTrash – Smarter Waste. Cleaner Cities.</h1>
         <p className="hero-sub">
-          AI • IoT • Automation • Sustainability • Circular Economy
+          AI Vision • Smart Bins • Automated Sorting • Sustainable Recycling
         </p>
       </section>
 
@@ -48,59 +48,61 @@ export default function ExplorePage() {
       {/* Slide 1 */}
       <section className="slide-full reveal" id="section-1">
         <img
-          src="https://images.unsplash.com/photo-1604187351574-c75ca79f5807?auto=format&fit=crop&w=1350&q=80"
+          src="paper.jpeg"
           alt="Wet organic waste"
         />
         <div className="slide-text">
-          <h3>Wet Waste – Organic & Biodegradable</h3>
-          <p>
-            Organic waste forms nearly <b>60% of total household waste</b>. When segregated
-            properly, it transforms into valuable compost and biogas rather than causing
-            methane emissions in landfills. Fruits, vegetables, leftover food, tea powder,
-            eggshells, and garden leaves fall under this category.
-            <br /><br />
-            Proper disposal ensures lower pollution, reduced landfill load, and supports
-            sustainable farming by converting waste into eco-friendly fertilizers.
-          </p>
+          <h3>Paper Waste – Recyclable Paper Materials</h3>
+    <p>
+      Paper waste includes items such as newspapers, notebooks, office papers,
+      cardboard boxes, paper bags, magazines, and packaging cartons. Users should
+      place clean and dry paper items in front of the smart bin for accurate detection.
+      <br /><br />
+      When the AI model identifies paper waste, the corresponding paper bin
+      automatically opens, allowing proper disposal. This ensures paper remains
+      uncontaminated and ready for recycling without manual sorting.
+    </p>
         </div>
       </section>
 
       {/* Slide 2 */}
       <section className="slide-full even" id="section-2">
         <img
-          src="https://english.shanghai.gov.cn/cmsres/0e/.../4867e27db114901c8a1bdc364abc49b7.png"
+          src="plastic.jpeg"
           alt="Dry recyclables"
         />
         <div className="slide-text">
-          <h3>Dry Waste – Recyclable Materials</h3>
-          <p>
-            Dry waste includes paper, cardboard, plastics, glass, and metals. These items
-            retain high recycling value if kept clean and dry. Recycling reduces the need for
-            raw materials, saves energy during manufacturing, and significantly lowers carbon footprint.
-            <br /><br />
-            Segregating dry items helps communities build a strong circular economy by
-            ensuring materials are reused instead of ending up in landfills.
-          </p>
+          <h3>Plastic Waste – Recyclable Plastic Items</h3>
+    <p>
+      Plastic waste includes water bottles, food containers, plastic wrappers,
+      carry bags, detergent bottles, and packaging materials. Users should present
+      single plastic items to the camera for proper recognition.
+      <br /><br />
+      Upon identifying plastic waste, the smart bin opens the plastic compartment
+      automatically. This separation helps recycling facilities process plastics
+      efficiently and reduces environmental pollution caused by plastic dumping.
+    </p>
         </div>
       </section>
 
       {/* Slide 3 */}
       <section className="slide-full" id="section-3">
         <img
-          src="https://images.unsplash.com/photo-1578357078586-0d35c5f1c3c8?auto=format&fit=crop&w=1350&q=80"
+          src="mixed.jpeg"
           alt="Landfill pollution"
         />
         <div className="slide-text">
-          <h3>The Harmful Impact of Mixed Waste</h3>
-          <p>
-            When wet and dry waste get mixed, both become contaminated. Organic waste emits
-            methane—the second most harmful greenhouse gas—while recyclables lose their
-            value and cannot be processed.
-            <br /><br />
-            Mixed waste is responsible for water pollution, soil damage, toxic leachate,
-            and massive landfill accumulation. Segregation at the source is the simplest
-            way to eliminate these long-term environmental hazards.
-          </p>
+          <h3>Mixed or Unsupported Waste Detection</h3>
+    <p>
+      If the user presents mixed waste, non-recyclable items, or materials other
+      than paper or plastic, the system does not open any bin. This includes
+      food waste, metal objects, cloth, electronic waste, or a combination of
+      paper and plastic together.
+      <br /><br />
+      By keeping the bins closed, NovaTrash prevents contamination and encourages
+      users to segregate waste correctly before disposal, ensuring only valid
+      recyclable items are accepted.
+    </p>
         </div>
       </section>
 
@@ -109,7 +111,7 @@ export default function ExplorePage() {
       {/* Slide 4 */}
       <section className="slide-full even reveal" id="section-4">
         <img
-          src="https://images.unsplash.com/photo-1517430816045-df4b7de11d41?auto=format&fit=crop&w=1350&q=80"
+          src="cam.jpeg"
           alt="AI waste recognition"
         />
         <div className="slide-text">
@@ -117,9 +119,9 @@ export default function ExplorePage() {
           <p>
             The smart bin uses a high-accuracy AI model trained on thousands of waste images.
             Users simply present any item in front of the camera, and the system identifies
-            its category—wet, dry, recyclable, hazardous, etc.
+            its category— Plastic or Other Waste etc.
             <br /><br />
-            This helps eliminate human error and ensures proper segregation
+            This helps eliminate human error and ensures proper plastic segregation
             even in public spaces, industries, colleges, and offices.
           </p>
         </div>
@@ -128,11 +130,11 @@ export default function ExplorePage() {
       {/* Slide 5 */}
       <section className="slide-full" id="section-5">
         <img
-          src="https://images.unsplash.com/photo-1624984775374-f8b9e68a70b2?auto=format&fit=crop&w=1350&q=80"
+          src="lid.jpeg"
           alt="Smart lid"
         />
         <div className="slide-text">
-          <h3>Automatic Lid Opening (ESP32 Controlled)</h3>
+          <h3>Automatic Lid Opening </h3>
           <p>
             Once categorized, the smart bin automatically opens the correct lid using
             servo-motor driven flaps controlled by an ESP32 microcontroller.
@@ -147,7 +149,7 @@ export default function ExplorePage() {
       {/* Slide 6 */}
       <section className="slide-full even" id="section-6">
         <img
-          src="https://images.unsplash.com/photo-1581092580490-bc8dc2f2e1f1?auto=format&fit=crop&w=1350&q=80"
+          src="status.jpeg"
           alt="Ultrasonic sensor"
         />
         <div className="slide-text">
@@ -162,12 +164,12 @@ export default function ExplorePage() {
         </div>
       </section>
 
-      <h2 className="section-heading reveal">Waste to Renewable Energy</h2>
+      <h2 className="section-heading reveal">Recycling Management</h2>
 
       {/* Slide 7 */}
       <section className="slide-full reveal" id="section-7">
         <img
-          src="https://images.unsplash.com/photo-1581092915352-b5052e66aa20?auto=format&fit=crop&w=1350&q=80"
+          src="r2.jpeg"
           alt="Waste collection"
         />
         <div className="slide-text">
@@ -186,40 +188,52 @@ export default function ExplorePage() {
       {/* Slide 8 */}
       <section className="slide-full even" id="section-8">
         <img
-          src="https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?auto=format&fit=crop&w=1350&q=80"
+          src="r1.jpeg"
           alt="Anaerobic digestion"
         />
         <div className="slide-text">
-          <h3>Anaerobic Digestion – Turning Waste Into Energy</h3>
+          <h3>Clean Energy Output & Environmental Benefits</h3>
           <p>
-            Organic waste is transferred into oxygen-free digesters where microbes break it
-            down naturally. This process produces methane-rich biogas and nutrient-dense
-            slurry used as organic manure.
-            <br /><br />
-            Biogas plants play a critical role in renewable energy, helping cities convert
-            daily waste into fuel and power.
+            NovaTrash ensures that segregated recyclable waste is delivered in a clean
+    and uncontaminated form to authorized recycling companies. Materials such as
+    plastics, paper, cardboard, glass, and metals retain their full recycling
+    value when properly separated at the source.
+    <br /><br />
+    This streamlined output reduces manual sorting efforts, lowers processing
+    costs for recycling plants, and increases material recovery rates. By
+    enabling direct collaboration with recycling companies, NovaTrash supports
+    a sustainable recycling ecosystem and promotes a circular economy.
           </p>
         </div>
       </section>
 
       {/* Slide 9 */}
+
       <section className="slide-full" id="section-9">
         <img
-          src="https://images.unsplash.com/photo-1581092160607-4a148c00cd92?auto=format&fit=crop&w=1350&q=80"
-          alt="Renewable energy"
+          src="app.png"
+          alt="Waste collection"
         />
         <div className="slide-text">
-          <h3>Clean Energy Output & Environmental Benefits</h3>
-          <p>
-            The biogas generated can be purified and used for cooking, electricity
-            generation, or upgraded into Bio-CNG fuel. Every kilogram of food waste can
-            generate renewable energy while reducing landfill pressure.
-            <br /><br />
-            EcoBin contributes to a greener planet by connecting waste management with
-            sustainable energy production.
-          </p>
+          <h3>How to Partner with NovaTrash</h3>
+<p>
+ 1. Organizations can initiate the partnership process by submitting an
+   application - <a href="/recycle/register">here</a>.<br/><br/>
+
+
+  2. The NovaTrash team reviews and verifies the application before approval.<br/><br/>
+
+  3. After approval, secure login credentials are issued to the partner
+  organization.<br/><br/>
+
+  4. Approved partners can then access the dashboard to monitor smart bins
+  and manage waste collection operations.
+</p>
+
+ 
         </div>
       </section>
+      
     </div>
   );
 }

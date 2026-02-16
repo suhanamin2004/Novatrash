@@ -1,14 +1,14 @@
 const express = require("express");
 const router = express.Router();
 
-const biogas = require("../models/biogas");
+const recycle = require("../models/recycle");
 
 router.post("/", async (req, res) => {
     try {
        
         
      
-        const addBio = await  biogas.create({
+        const addBio = await  recycle.create({
             orgname: req.body.organizationName,
             username: req.body.ownerName,
             email: req.body.email,

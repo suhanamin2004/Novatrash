@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../css/BinList.css";
+import AdminHeader from "./corpHeader";
+import "../css/BinList1.css";
 import api from "../../api/axios";
 import { io } from "socket.io-client";
 
@@ -10,89 +11,113 @@ export default function BinList() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // 🔌 Create socket INSIDE effect
     const socket = io("http://localhost:4000");
 
-    // 1️⃣ Initial DB load
     const loadBins = async () => {
-      const res = await api.get("/api/getBins");
-      setBins(res.data);
+      try {
+        const res = await api.get("/api/getBins");
+        setBins(res.data);
+      } catch (err) { console.error("Load failed", err); }
     };
 
     loadBins();
 
-   socket.on("bin-update", updatedBin => {
-  setBins(prev =>
-    prev.map(bin =>
-      bin.name === updatedBin.name ? updatedBin : bin
-    )
-  );
-});
+    socket.on("bin-update", updatedBin => {
+      setBins(prev => prev.map(bin => 
+        bin.name === updatedBin.name ? { ...updatedBin, lastActive: new Date() } : bin
+      ));
+    });
 
-
-    return () => {
-      socket.disconnect();
-    };
+    return () => socket.disconnect();
   }, []);
 
-  async function track(id) {
-    const res = await api.get(`/api/track/${id}`);
-    if (res.status === 200) {
-      navigate(`/corporation/track/${id}`);
-    }
-  }
+  const getStatusClass = (val) => val <= 40 ? "low" : val <= 75 ? "medium" : "full";
 
-  function getStatus(capacity) {
-    if (capacity <= 40) return "low";
-    if (capacity <= 75) return "medium";
-    return "full";
-  }
-
-  const filteredBins =
-    filter === "all"
-      ? bins
-      : bins.filter(b => b.binType === filter);
+  const filteredBins = filter === "all" 
+    ? bins 
+    : bins.filter(b => b.binType.toLowerCase() === filter.toLowerCase());
 
   return (
-    <div className="binlist-page">
-      <h1 className="title">📦 Installed Bins</h1>
-      <p className="subtitle">View and track all registered smart bins</p>
+    <>
+    <AdminHeader/>
+   
+    <div className="list-viewport">
+      <div className="mesh-bg"></div>
+      
+      <div className="list-container">
+        <header className="list-header">
+          <div>
+            <h1>📦 Acive <span className="gradient-text">Bins</span></h1>
+            <p>Real-time {bins.length} smart Bins</p>
+          </div>
+          
+          <div className="filter-pill-group">
+            <button className={filter === "all" ? "active" : ""} onClick={() => setFilter("all")}>All</button>
+            <button className={filter === "plastic" ? "active" : ""} onClick={() => setFilter("plastic")}>Plastic</button>
+            <button className={filter === "other" ? "active" : ""} onClick={() => setFilter("other")}>Other</button>
+          </div>
+        </header>
 
-      <div className="filter-buttons">
-        <button onClick={() => setFilter("all")}>Show All</button>
-        <button onClick={() => setFilter("wet")}>Wet Waste</button>
-        <button onClick={() => setFilter("dry")}>Dry Waste</button>
-      </div>
-
-      <div className="bin-table">
-        <div className="table-header">
-          <span>Bin Name</span>
-          <span>Area</span>
-          <span>City</span>
-          <span>Pincode</span>
-          <span>Type</span>
-          <span>Status</span>
-          <span>Track</span>
+        <div className="table-wrapper">
+          <table className="glass-table">
+            <thead>
+              <tr>
+                <th>Bin Identity</th>
+                <th>Location Details</th>
+                <th className="hide-mobile">Pincode</th>
+                <th>Status</th>
+                <th className="text-right">Navigation</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredBins.map(bin => {
+                const statusType = getStatusClass(bin.status);
+                return (
+                  <tr key={bin._id} className="bin-row">
+                    <td>
+                      <div className="name-cell">
+                        <div className={`type-icon ${bin.binType}`}>
+                          {bin.binType === 'plastic' ? '♻️' : '🗑️'}
+                        </div>
+                        <div className="name-meta">
+                          <strong>{bin.name}</strong>
+                          <span>{bin.binType.toUpperCase()} UNIT</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div className="loc-cell">
+                        <strong>{bin.area},</strong><br/>
+                        <span>{bin.city}</span>
+                      </div>
+                    </td>
+                    <td className="hide-mobile">
+                      <code className="pincode-tag">{bin.pincode}</code>
+                    </td>
+                    <td>
+                      <div className="status-indicator">
+                        <div className="status-label">
+                          <span className={`dot ${statusType}`}></span>
+                          {statusType.toUpperCase()} ({bin.status}%)
+                        </div>
+                        <div className="progress-rail">
+                          <div className={`progress-bar ${statusType}`} style={{width: `${bin.status}%`}}></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="text-right">
+                      <button className="track-link-btn" onClick={() => navigate(`/corporation/track/${bin._id}`)}>
+                        📍 <span>Track Live</span>
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
-
-        {filteredBins.map(bin => {
-          const status = getStatus(bin.status);
-
-          return (
-            <div key={bin._id} className="table-row">
-              <span>{bin.name}</span>
-              <span>{bin.area}</span>
-              <span>{bin.city}</span>
-              <span>{bin.pincode}</span>
-              <span>{bin.binType}</span>
-              <span className={`status ${status}`}>
-                {status.toUpperCase()} ({bin.status}%)
-              </span>
-              <button onClick={() => track(bin._id)}>📍 Track</button>
-            </div>
-          );
-        })}
       </div>
     </div>
+     </>
   );
 }

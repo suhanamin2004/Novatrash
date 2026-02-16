@@ -56,7 +56,7 @@ router.get("/", async (req, res) => {
 
 router.get("/getBins", async (req, res) => {
   try {
-    const bins = await Bin.find({ binType: "wet" });
+    const bins = await Bin.find({ binType: "plastic" });
     res.status(200).json(bins);
   } catch (err) {
     res.status(500).json(err);

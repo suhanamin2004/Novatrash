@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <h1>Stack Operations</h1>
+    <label>Enter elements to push onto the stack:</label>
+    <input type="number" id="no">
+    <button onclick="push()">PUSH</button>
+    <p id="stack">Stack:</p>
+    <button onclick="pop()">POP</button>
+    <p class="top">Top of stack: </p>
+    <script>
+        var a=[]
+        function push(){
+           el=document.getElementById('no').value;
+           console.log(el);
+           
+           a.push(el)
+            update()
+            el.value=""
+        }
+        function pop(){
+            a.pop()
+            update()
+        }
+        function update(){
+            console.log(a);
+            var s =document.getElementById('stack')
+            s.textContent="Stack"+a.join(",")
+            var top=document.querySelector(".top")
+            console.log(top.textContent);
+            
+            top.textContent=a.length>0?"Top of stack"+a[a.length-1]:'Stack is empty'
+        }
+    </script>
+</body>
+
+</html>

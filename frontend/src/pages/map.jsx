@@ -3,12 +3,19 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet-routing-machine";
 import "leaflet-routing-machine/dist/leaflet-routing-machine.css";
+import truck from "./truck.png";
+import AdminHeader from "./corporation/corpHeader";
+import "./css/AdminHeader.css";
+import { useNavigate } from "react-router-dom";
+
+
 
 
 export default function Map({ user }) {
   const mapRef = useRef(null);
   const routingRef = useRef(null);
   const markerRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
   if (!user || mapRef.current) return;
@@ -32,7 +39,7 @@ export default function Map({ user }) {
 
     // Bike icon
     const bikeIcon = L.icon({
-      iconUrl: "/images/3448289.png",
+      iconUrl: truck,
       iconSize: [45, 45],
       iconAnchor: [22, 44],
     });
@@ -68,6 +75,8 @@ export default function Map({ user }) {
           lineOptions: {
             styles: [{ color: "blue", weight: 5, opacity: 0.7 }],
           },
+          show:false,
+          collapsible:true,
         }).addTo(mapRef.current);
       });
     };
@@ -83,12 +92,22 @@ export default function Map({ user }) {
 
   return (
     <>
-      <header>
-        <h1>SegreTech</h1>
-        <div className="logo">
-          <img src="/images/logo1.jpg" alt="logo" />
-        </div>
-      </header>
+       <nav className="glass-header" style={{zIndex:1000}}>
+      {/* LEFT: LOGO SECTION */}
+      <div className="header-left" onClick={() => navigate("/corporation/home")}>
+        <img src="/NovaTrash1.png" alt="Logo" className="nav-logo" />
+        <span className="brand-name">Nova<span className="accent-text">Trash</span></span>
+      </div>
+      
+    
+
+      {/* RIGHT: ACTION SECTION */}
+      <div className="header-right">
+        <button className="logout-pill" onClick={() => navigate("/corporation/dashboard")}>
+          <i className="fa fa-sign-out"></i> BACK
+        </button>
+      </div>
+    </nav>
 
       <div id="map" style={{ height: "100vh", width: "100%" }} />
 

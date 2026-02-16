@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import "../css/verify.css";
+import AdminHeader from "./corpHeader";
 import api from "../../api/axios";
 
 export default function AdminBiogasList() {
@@ -16,7 +17,7 @@ export default function AdminBiogasList() {
   async function verificationForm() {
     
     let res = await api.get("/api/getBiogasApplications");
-    console.log(res.data);
+    //console.log(res.data);
     
     setApplications(res.data);
     
@@ -24,7 +25,8 @@ export default function AdminBiogasList() {
 
   // Handle verify click
   async function verifyApplication(id) {
-   let res= await axios.put(`${url}/api/verifyBiogasApplication/${id}`);
+    console.log("hi");
+   let res= await api.put(`/api/verifyBiogasApplication/${id}`);
    console.log(res.data);
    
 
@@ -38,7 +40,11 @@ export default function AdminBiogasList() {
   }
 
   return (
+    <>
+    <AdminHeader />
+   
     <div className="bioadmin-page">
+      
       <h1 className="title">📝 Biogas Partnership Applications</h1>
       <p className="subtitle">Review and verify partnership requests</p>
 
@@ -75,5 +81,6 @@ export default function AdminBiogasList() {
         ))}
       </div>
     </div>
+     </>
   );
 }

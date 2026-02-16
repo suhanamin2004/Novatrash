@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import axios from "axios";
 import api from "../../api/axios";
 import "../css/register.css";
@@ -9,7 +11,7 @@ export default function BiogasRegister() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
-
+  const navigate = useNavigate();
   function submit(e) {
     e.preventDefault();
 
@@ -24,7 +26,7 @@ export default function BiogasRegister() {
     api
       .post("/api/biogasRegister", data)
       .then((res) => {
-        alert("Application submitted successfully!");
+        alert("Application submitted successfully! You will be contacted soon.");
 
      
         setOrganizationName("");
@@ -32,6 +34,8 @@ export default function BiogasRegister() {
         setEmail("");
         setPhone("");
         setAddress("");
+        navigate("/")
+
       })
       .catch((err) => {
         console.error(err);
@@ -108,7 +112,7 @@ export default function BiogasRegister() {
         </form>
 
         <div className="bio-footer">
-          Already partnered? <a href="/biogas/login">Login here</a>
+          Already partnered? <a href="/recycle/login">Login here</a>
         </div>
       </div>
     </div>

@@ -134,7 +134,7 @@ textarea:focus {
 }
 
 .bio-btn:hover::before {
-  width: 280px;
+  width: 400px;
   height: 280px;
 }
 

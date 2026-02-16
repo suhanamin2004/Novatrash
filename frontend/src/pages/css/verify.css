@@ -1,9 +1,13 @@
 .bioadmin-page {
-  min-height: 100vh;
-  padding: 50px 30px;
-  background: linear-gradient(135deg, #09203f, #1b485a, #0a2a33);
+  min-height: 80vh;
+ padding: 140px 20px 40px;
+  margin-top: -20px;
+  
   color: white;
   font-family: "Poppins", sans-serif;
+}
+body{
+  background: linear-gradient(135deg, #09203f, #1b485a, #0a2a33);
 }
 
 .title {

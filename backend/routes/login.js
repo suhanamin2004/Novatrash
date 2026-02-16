@@ -1,16 +1,31 @@
 const express = require("express");
 const router = express.Router();
 const corpAuth = require("../models/corpAuth");
-const biogasAuth = require("../models/bioAuth");
+const recycleAuth = require("../models/recycleAuth");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
-router.post("/biogas", async (req, res) => {
+router.get("/recyclereg",async(req,res)=>{
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash("recycle@2025", salt);
+    const recycle=await recycleAuth.create({
+
+        
+      username:"recycle",
+      password:hashedPassword
+      
+    })
+    if(recycle){
+        res.send("Done")
+    }
+})
+
+router.post("/recycle", async (req, res) => {
    
     
     try {
         const { username, password } = req.body;
-        const user = await biogasAuth.findOne({ username });
+        const user = await recycleAuth.findOne({ username });
        
         
         if (!user) {
